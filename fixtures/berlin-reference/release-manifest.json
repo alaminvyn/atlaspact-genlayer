@@ -1,0 +1,14 @@
+{
+  "schema": "atlaspact-evidence/1",
+  "artifact": "dataset.geojson",
+  "title": "Berlin reference release",
+  "fixture": false,
+  "source_claim": "Public GeoJSON transformed from OpenStreetMap node 240109189 version 183.",
+  "access": "The full machine-readable derivative is available to recipients as dataset.geojson in this release.",
+  "files": {
+    "dataset.geojson": "e95eed4c0f2506f29357c7689bde6a58439ac326f1933275dc78811488448082",
+    "license.md": "b52d9655109215fd4bc0ba414796e0b1dcc6dd4ad31b2f774a17e56cbe63a833",
+    "attribution.md": "80c31478dba5cb18fbf7a181418ca189d9c0fea71d31560ab3cd71bc79936b46",
+    "provenance.md": "4bb5b919733b4c6949f29222fc219e384e7258398792bc13fd6d1b0f9ff83994"
+  }
+}
