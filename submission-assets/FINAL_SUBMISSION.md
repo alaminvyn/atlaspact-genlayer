@@ -12,7 +12,7 @@
 | Network | Hosted Studionet, chain ID 61999 |
 | Contract and explorer | [0x17215D75af267d12ECeBf0780461b7FB5ABbD1b3](https://explorer-studio.genlayer.com/address/0x17215D75af267d12ECeBf0780461b7FB5ABbD1b3) |
 | Transaction evidence | [Deployment and three finalized receipts](../docs/VERIFICATION.md) · [Public verification index](https://atlaspact.vercel.app/verification/index.json) |
-| Final source commit | Production archive `be5cde5c30fab4727bf9532e57d6c3a2dc71cf89` and deployed contract source `8e969f40a73cadd3ab17d55c4a529713a2503a89` |
+| Final source commit | Production archive `ff2dc6994c008fd2263a43946875700783ec46dc` and deployed contract source `8e969f40a73cadd3ab17d55c4a529713a2503a89` |
 
 ## One-liner
 

@@ -22,7 +22,7 @@ This audit independently verified public hosting, GitHub publication, packaged e
 | Desktop and mobile verification | PASS | Fresh 1440 px and 390 px browser sessions on production reproduced the three live decisions and evidence digests without horizontal overflow. Mobile also passed the archived fallback check. |
 | Anonymous public website | PASS | The Vercel production site, direct scenario routes, receipts, and snapshots worked without sign-in or a wallet. [Reviewer guide](https://atlaspact.vercel.app/review) |
 | Contract and source consistency | PASS | The deployed source matched the exact public Git bytes and finalized policy digest. |
-| Public GitHub source | PASS | Anonymous downloads matched the local verification index, fee profile, four receipts, and logo byte for byte. [Production source revision](https://github.com/alaminvyn/atlaspact-genlayer/commit/be5cde5c30fab4727bf9532e57d6c3a2dc71cf89) |
+| Public GitHub source | PASS | Anonymous downloads matched the local verification index, fee profile, four receipts, and logo byte for byte. [Production source revision](https://github.com/alaminvyn/atlaspact-genlayer/commit/ff2dc6994c008fd2263a43946875700783ec46dc) |
 | Actual verification links | PASS | The receipt index contains the Studio contract and all four actual transaction hashes. |
 | Reviewer instructions | PASS | Exact wallet-free walkthrough with evidence download and digest reproduction. |
 | Submission fields | PASS | The production URL, source revision, contract links, and logo were verified. Text fields fit their limits at 141/180, 560/1000, and 293/500 characters. Portal categories are recommendations for the owner. |

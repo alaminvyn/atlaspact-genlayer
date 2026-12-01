@@ -54,7 +54,8 @@ Publish the verified `main` branch to the new public repository. Compare the rem
 
 ## Production delivery
 
-- Vercel Hobby deployed [AtlasPact](https://atlaspact.vercel.app/) from a Git archive of `be5cde5c30fab4727bf9532e57d6c3a2dc71cf89` after the owner's authorization. Vercel Drop used the public revision without new GitHub App access. The project has no Git-triggered auto-deploy.
+- Vercel Hobby initially deployed [AtlasPact](https://atlaspact.vercel.app/) from a Git archive of `be5cde5c30fab4727bf9532e57d6c3a2dc71cf89` after the owner's authorization. Vercel Drop used the public revision without new GitHub App access. The project has no Git-triggered auto-deploy.
+- The current Vercel production frontend uses the approved archive of `ff2dc6994c008fd2263a43946875700783ec46dc`.
 - Anonymous production desktop and mobile QA verified all three live decisions, reproduced the evidence digests and checked for horizontal overflow. The mobile fallback passed with Studio RPC deliberately blocked. Production screenshots and the verification report are preserved in Git.
 - The submission package has the production URL, public evidence, exact source revisions, and the verified 1024 × 1024 transparent PNG. It fits all three field limits. The readiness verdict is CONDITIONAL GO pending confirmation that the Builder Program accepts Hosted Studionet. Submission belongs to the owner.
 - Estimated active work was about 2 hours including the feasibility allowance, leaving about 4 hours of the original budget. Exact active time is unavailable. AtlasPact delivery is complete. Use the submission package and the public reviewer guide for owner review.
