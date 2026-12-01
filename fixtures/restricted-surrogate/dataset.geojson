@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-30.75, -23.25] },
+      "properties": { "name": "Simulation Marker B", "fictional": true }
+    }
+  ]
+}

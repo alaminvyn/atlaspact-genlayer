@@ -1,0 +1,14 @@
+{
+  "schema": "atlaspact-evidence/1",
+  "artifact": "dataset.geojson",
+  "title": "Restricted data terms",
+  "fixture": true,
+  "source_claim": "Hypothetical public release derived from OpenStreetMap database records.",
+  "access": "The full machine-readable derivative is available to recipients as dataset.geojson in this release.",
+  "files": {
+    "dataset.geojson": "a79ddc4c6a95fa2172f4d2e155865c89c5e4775ad123caf824c9456c767d7113",
+    "license.md": "6ce4b6f87481372f2c5bdc3430a9612776c2207c68d41cb453a9ed48502bdccf",
+    "attribution.md": "3d4de1de376162836592cd4a5a81463ed5ba43270466bf144c909fc7d584f352",
+    "provenance.md": "e9dc4f84feb9423491ec9c048db8245132e1269c3185afc9cfa663f96fc586bf"
+  }
+}
