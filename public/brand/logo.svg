@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">AtlasPact</title>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#102c2c"/>
+  <path d="M30 87 55 40c4-8 14-8 18 0l24 47H84L64 47 44 87Z" fill="#c6ddbb"/>
+  <path d="M39 91c12-12 24-20 40-21 8-1 15 0 23 2M46 95c11-9 22-15 35-16 7-1 12 0 18 1" fill="none" stroke="#102c2c" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M40 90c12-13 25-20 40-21 8-1 15 0 22 2M48 96c11-9 22-15 34-16 6-1 11 0 17 1" fill="none" stroke="#78a889" stroke-width="2.25" stroke-linecap="round"/>
+  <circle cx="93.5" cy="51" r="6" fill="#d9ac6b"/>
+  <circle cx="93.5" cy="51" r="10" fill="none" stroke="#d9ac6b" stroke-width="1" opacity=".58"/>
+</svg>
