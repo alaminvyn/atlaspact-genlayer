@@ -30,7 +30,7 @@ const findingNames: Record<string, string> = {
 };
 
 const nav = [
-  ['/', 'Overview'], ['/registry', 'Registry'], ['/review', 'Reviewer guide'],
+  ['/', 'Overview'], ['/registry', 'Registry'],
 ] as const;
 
 function Glyph({ name }: { name: 'stack' | 'agreement' | 'pin' | 'download' | 'compass' | 'book' | 'wave' }) {
@@ -62,8 +62,7 @@ function Header({ path }: { path: string }) {
         </a>
         <nav aria-label="Primary">
           {nav.map(([href, label]) => <a key={href} href={href}
-            aria-current={href === path || (href === '/registry' && path.startsWith('/release/'))
-              || (href === '/review' && path.startsWith('/scenario/')) ? 'page' : undefined}>{label}</a>)}
+            aria-current={href === path || (href === '/registry' && path.startsWith('/release/')) ? 'page' : undefined}>{label}</a>)}
         </nav>
         <a className="button primary header-action" href="/submit" aria-current={path === '/submit' ? 'page' : undefined}>Submit release</a>
       </div>
@@ -75,15 +74,19 @@ function Footer({ publication }: { publication: Publication | undefined }) {
   return <footer className="footer">
     <div className="shell footer-inner">
       <a className="wordmark" href="/"><img src="/brand/logo.svg" alt="" width="35" height="35" />AtlasPact</a>
-      <p>Evidence-based release screening. Hosted Studionet · chain 61999.</p>
-      <div><a href="/policy">Screening policy</a>{publication?.sourceRepository && <a href={`https://github.com/${publication.sourceRepository}`}>Source</a>}</div>
+      <p>Hosted Studionet · chain 61999</p>
+      <nav aria-label="Footer">
+        <a href="/review">How to verify</a>
+        <a href="/policy">Screening policy</a>
+        {publication?.sourceRepository && <a href={`https://github.com/${publication.sourceRepository}`}>Source</a>}
+      </nav>
     </div>
   </footer>;
 }
 
-function PageHead({ kicker, title, children }: { kicker: string; title: string; children: ReactNode }) {
+function PageHead({ kicker, title, children }: { kicker?: string; title: string; children: ReactNode }) {
   return <div className="page-head">
-    <div className="section-kicker">{kicker}</div>
+    {kicker && <div className="section-kicker">{kicker}</div>}
     <h1>{title}</h1>
     <p>{children}</p>
   </div>;
@@ -92,20 +95,23 @@ function PageHead({ kicker, title, children }: { kicker: string; title: string; 
 function ArchiveState({ state }: { state: LiveState }) {
   const labels = {
     loading: 'Checking live registry',
-    unconfigured: 'Studio registry awaiting deployment',
+    unconfigured: 'Live registry unconfigured',
     unavailable: 'Live registry unavailable',
     available: 'Live finalized registry',
   };
-  return <span className={`source-pill ${state === 'available' ? 'online' : ''}`}><span className="status-dot" />{labels[state]}</span>;
+  return <span role="status" className={`source-pill ${state === 'available' ? 'online' : ''}`}><span className="status-dot" />{labels[state]}</span>;
+}
+
+function matchesScenario(release: Release, scenario: Scenario) {
+  return release.commit === scenario.commit && release.artifact === scenario.artifact
+    && release.evidence_digest === scenario.evidence_digest;
 }
 
 function CaseCards({ cases, records, archive }: { cases: Scenario[]; records: Release[]; archive: VerificationRecord[] }) {
   return <div className="case-grid">
     {cases.map((item, index) => {
-      const live = records.find((record) => record.commit === item.commit && record.artifact === item.artifact
-        && record.evidence_digest === item.evidence_digest);
-      const saved = archive.find(({ release }) => release.commit === item.commit && release.artifact === item.artifact
-        && release.evidence_digest === item.evidence_digest);
+      const live = records.find((record) => matchesScenario(record, item));
+      const saved = archive.find(({ release }) => matchesScenario(release, item));
       const result = live ?? saved?.release;
       return <a className="case-card" href={`/scenario/${item.slug}`} key={item.slug}>
         <div className="card-top">
@@ -114,8 +120,8 @@ function CaseCards({ cases, records, archive }: { cases: Scenario[]; records: Re
         </div>
         <h3>{item.title}</h3>
         <p>{item.description}</p>
-        <div className="card-bottom"><span>{live ? 'Live finalized' : saved ? 'Archived verified' : item.fixture ? 'Controlled fixture' : 'Prepared evidence'}</span>
-          <span className="mono">{item.commit ? item.commit.slice(0, 7) : 'Uncommitted'}</span></div>
+        <div className="card-bottom"><span>{live ? 'Live finalized' : saved ? 'Archived verified' : 'Evidence only'}</span>
+          {item.commit && <span className="mono">{item.commit.slice(0, 7)}</span>}</div>
       </a>;
     })}
   </div>;
@@ -150,9 +156,9 @@ function Overview({ data, records, state }: { data?: AppData; records: Release[]
       </div>
     </section>
     <section className="shell overview-cases">
-      <div className="section-head"><div><div className="section-kicker">Verification desk</div><h2>Three release cases</h2></div><ArchiveState state={state} /></div>
+      <div className="section-head"><h2>Release examples</h2><ArchiveState state={state} /></div>
       <CaseCards cases={data?.scenarios ?? []} records={records} archive={data?.publication.records ?? []} />
-      <div className="note-line"><Glyph name="book" /><p>AtlasPact records a limited screening result. The registry does not control external publication or certify legal compliance.</p>
+      <div className="note-line"><Glyph name="book" /><p>Decisions apply only to this registry and carry no legal certification.</p>
         <a className="text-link" href="/policy">Read the policy</a></div>
     </section>
   </>;
@@ -161,47 +167,46 @@ function Overview({ data, records, state }: { data?: AppData; records: Release[]
 function RegistryPage({ state, data, records, retry }: { state: LiveState; data: AppData; records: Release[]; retry: () => void }) {
   const archived = data.publication.records.filter(({ release }) =>
     !records.some((live) => live.id === release.id && live.evidence_digest === release.evidence_digest));
+  const examples = data.scenarios.filter((scenario) => !records.some((release) => matchesScenario(release, scenario))
+    && !archived.some(({ release }) => matchesScenario(release, scenario)));
+  const hasRecords = records.length > 0 || archived.length > 0;
   return <div className="shell inner">
-    <PageHead kicker="Release ledger" title="Release registry">Look up committed evidence and the decision GenLayer recorded for that release.</PageHead>
+    <PageHead title="Release registry">Inspect GenLayer decisions and the evidence pinned to each release.</PageHead>
     <section className="panel registry-panel">
-      <div className="section-head"><div><h2>Finalized records</h2><p>Hosted Studionet chain 61999</p></div><ArchiveState state={state} /></div>
-      {state === 'unavailable' && <div className="notice error">The current Studio state could not be confirmed. <button type="button" className="button small secondary" onClick={retry}>Retry live read</button></div>}
-      {state === 'loading' && <p role="status" className="empty">Reading committed releases…</p>}
-      {state !== 'loading' && records.length === 0 && <div className="empty">
-        <Glyph name="stack" /><strong>No live records are available</strong><p>Prepared scenarios and any saved verification records are shown below.</p>
-      </div>}
+      <div className="section-head"><h2>Finalized records</h2><div className="registry-status">
+        <ArchiveState state={state} />
+        {state === 'unavailable' && <button type="button" className="button small secondary" onClick={retry}>Retry live read</button>}
+      </div></div>
+      {!hasRecords && state !== 'loading' && <p>No finalized records available.</p>}
       {records.map((item) => <RecordRow item={item} key={item.id} label="Live finalized" />)}
+      {archived.map(({ release }) => <RecordRow item={release} key={`${release.id}:${release.evidence_digest}`} label="Archived verified" />)}
     </section>
-    {archived.length > 0 && <section className="panel registry-panel archived">
-      <div className="section-head"><div><h2>Archived verification</h2><p>Captured from previously finalized Studio records.</p></div></div>
-      {archived.map(({ release }) => <RecordRow item={release} key={release.id} label="Archived verified" />)}
-    </section>}
-    <section className="overview-cases compact-section"><div className="section-head"><div><div className="section-kicker">Evidence library</div><h2>Demonstration releases</h2></div></div>
-      <CaseCards cases={data.scenarios} records={records} archive={data.publication.records} /></section>
+    {examples.length > 0 && <section className="compact-section"><div className="section-head"><h2>Release examples</h2></div>
+      <CaseCards cases={examples} records={records} archive={data.publication.records} /></section>}
   </div>;
 }
 
 function RecordRow({ item, label }: { item: Release; label: string }) {
   return <a className="record-row" href={`/release/${item.id}`}>
     <span className="record-icon"><Glyph name="pin" /></span>
-    <div><strong>{item.title}</strong><span className="mono">{compact(item.commit)} · {item.artifact}</span></div>
-    <span className="key-label">{label}</span><Badge status={item.status} />
+    <div className="record-info"><strong>{item.title}</strong><span className="mono">{compact(item.commit)} · {item.artifact}</span></div>
+    <div className="record-status"><span className="key-label">{label}</span><Badge status={item.status} /></div>
   </a>;
 }
 
 function ReviewerPage({ data, records, state }: { data: AppData; records: Release[]; state: LiveState }) {
   return <div className="shell inner">
-    <PageHead kicker="Wallet-free access" title="Reviewer guide">Follow a release from its original files to the registry decision. Each case is inspectable without a wallet.</PageHead>
-    <div className="reviewer-guide panel"><h2>How to verify a case</h2>
+    <PageHead title="How to verify">Trace a registry decision to its exact Git commit and evidence. No wallet is required.</PageHead>
+    <div className="reviewer-guide panel">
       <ol>
-        <li><strong>Open a release below.</strong> Check the exact commit and dataset path. The restricted and mixed-source examples use synthetic data with fictional claims.</li>
-        <li><strong>Compare the evidence.</strong> Download the snapshot, inspect the license and provenance lines, and recompute the evidence digest.</li>
-        <li><strong>Confirm the result.</strong> When a case has run, compare its receipt and finalized state. A prepared case shows its expected outcome and evidence provenance.</li>
+        <li>Open a release and check its commit and dataset path.</li>
+        <li>Inspect the evidence, download the snapshot, and recompute the digest.</li>
+        <li>Compare the cited findings and archived receipt with the Studio explorer.</li>
       </ol>
     </div>
-    <section className="overview-cases compact-section"><div className="section-head"><div><div className="section-kicker">Scenario index</div><h2>Evidence library</h2></div><ArchiveState state={state} /></div>
+    <section className="compact-section"><div className="section-head"><h2>Release examples</h2><ArchiveState state={state} /></div>
       <CaseCards cases={data.scenarios} records={records} archive={data.publication.records} /></section>
-    <div className="notice"><strong>Environment disclosure</strong> Hosted Studionet runs real model calls through simulated consensus. Its state may reset. Captured records are labeled as archived when a current registry read is unavailable.</div>
+    <div className="notice">Hosted Studionet uses real model calls, simulated consensus and resettable state. Archived records preserve previously finalized results.</div>
   </div>;
 }
 
@@ -231,7 +236,7 @@ function EvidencePanel({ release, scenario, publication }: { release?: Release; 
       if (scenario) {
         const checks = await Promise.all(Object.entries(scenario.documents).map(async ([path, body]) => await sha256(body) === hashes[path]));
         if (checks.length !== Object.keys(hashes).length || checks.some((matched) => !matched)) {
-          throw new Error('The prepared snapshot does not match the file hash map.');
+          throw new Error('The snapshot does not match the file hashes.');
         }
       }
       const computed = await evidenceDigest(hashes);
@@ -264,9 +269,8 @@ function EvidencePanel({ release, scenario, publication }: { release?: Release; 
   </section>;
 }
 
-function DecisionPanel({ release, scenario, archived, state }: { release?: Release; scenario?: Scenario; archived?: VerificationRecord; state: string }) {
+function DecisionPanel({ release, scenario, archived }: { release?: Release; scenario?: Scenario; archived?: VerificationRecord }) {
   return <section className="panel decision-panel">
-    <div className="section-kicker">{state}</div>
     <h2>Screening decision</h2>
     {release ? <>
       <Badge status={release.status} />
@@ -283,7 +287,7 @@ function DecisionPanel({ release, scenario, archived, state }: { release?: Relea
       </div>}
     </> : <>
       {scenario && <Badge status={scenario.expected} expected />}
-      <p>This case has a prepared evidence snapshot. A finalized receipt and semantic findings will appear here when it completes on Studionet.</p>
+      <p>No finalized decision is available for this evidence.</p>
     </>}
   </section>;
 }
@@ -293,14 +297,13 @@ function DetailPage({ data, scenario, release, archived, live }: {
 }) {
   const display = release ?? scenario;
   if (!display) return <Missing />;
-  const state = release ? live ? 'Live finalized' : 'Archived verification' : 'Prepared scenario';
-  const snapshot = scenario && (!release || (release.commit === scenario.commit && release.evidence_digest === scenario.evidence_digest))
-    ? scenario : undefined;
+  const state = release ? live ? 'Live finalized' : 'Archived verification' : 'Evidence only';
+  const snapshot = scenario && (!release || matchesScenario(release, scenario)) ? scenario : undefined;
   return <div className="shell inner">
     <PageHead kicker={state} title={display.title}>{scenario?.description ?? 'Inspect the evidence, policy, and finalized decision for this exact release.'}</PageHead>
     {display.fixture && <div className="notice">Controlled scenario using synthetic data and fictional release claims.</div>}
     <div className="detail-meta panel">
-      <HashField label="Git commit" value={display.commit || 'Awaiting a fixture commit'} />
+      <HashField label="Git commit" value={display.commit || 'Unavailable'} />
       <div className="meta-line"><span className="key-label">Artifact</span><code>{display.artifact}</code></div>
       <div className="meta-line"><span className="key-label">Policy</span><a href="/policy" className="text-link">{release?.policy_version ?? data.policy.version}</a></div>
       {(release?.repository ?? data.publication.sourceRepository) && <div className="meta-line"><span className="key-label">Repository</span><code>{release?.repository ?? data.publication.sourceRepository}</code></div>}
@@ -309,7 +312,7 @@ function DetailPage({ data, scenario, release, archived, live }: {
     </div>
     <div className="detail-grid">
       <EvidencePanel release={release} scenario={snapshot} publication={data.publication} />
-      <DecisionPanel release={release} scenario={scenario} archived={archived} state={state} />
+      <DecisionPanel release={release} scenario={scenario} archived={archived} />
     </div>
   </div>;
 }
@@ -396,7 +399,7 @@ function App() {
   } else if (path === '/submit' || path === '/setup') {
     content = <div className="shell inner">
       <PageHead kicker="Maintainer workspace" title={path === '/setup' ? 'Registry setup' : 'Submit a release'}>
-        {path === '/setup' ? 'Register the repository and the maintainer on Hosted Studionet.' : 'Submit one immutable version for independent evidence screening.'}
+        {path === '/setup' ? 'Configure the repository and maintainer on Hosted Studionet.' : 'Submit a Git-pinned release for independent evidence screening.'}
       </PageHead>
       <Suspense fallback={<p role="status">Loading the maintainer workspace…</p>}>
         <Maintainer publication={data.publication} scenarios={data.scenarios} policy={data.policy} setup={path === '/setup'} />
@@ -404,8 +407,7 @@ function App() {
     </div>;
   } else if (path.startsWith('/scenario/')) {
     const scenario = data.scenarios.find((item) => item.slug === path.slice('/scenario/'.length));
-    const matches = (release: Release) => scenario && release.commit === scenario.commit && release.artifact === scenario.artifact
-      && release.evidence_digest === scenario.evidence_digest;
+    const matches = (release: Release) => scenario && matchesScenario(release, scenario);
     const found = records.find(matches);
     const archived = data.publication.records.find(({ release }) => matches(release));
     content = scenario ? <DetailPage data={data} scenario={scenario} release={found ?? archived?.release}

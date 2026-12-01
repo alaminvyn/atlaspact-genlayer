@@ -24,7 +24,7 @@ AtlasPact screens one registered repository’s OpenStreetMap-derived database r
 
 ## Reviewer instructions
 
-1. Open the public app and choose **Reviewer guide**. [Open the guide](https://atlaspact.vercel.app/review)
+1. Open **How to verify** in the site footer. [Open the guide](https://atlaspact.vercel.app/review)
 2. Open the Berlin, restricted-terms, and mixed-provenance cases.
 3. Inspect the exact commit and expand the evidence files. Download the snapshot and select **Recompute evidence digest**.
 4. For verified outcomes, inspect the citations, receipt, execution result and Studio contract record. Follow the explorer links to reconcile the finalized decision.
@@ -32,7 +32,7 @@ AtlasPact screens one registered repository’s OpenStreetMap-derived database r
 
 ## Expected outcome
 
-The Berlin release should be APPROVED, the synthetic redistribution conflict BLOCKED, and the synthetic provenance conflict REVIEW. A completed case exposes its evidence hashes, grounded findings, finalized registry record and receipt. Prepared outcomes are labeled as expected until verified.
+Berlin finalized as APPROVED, the synthetic redistribution conflict as BLOCKED, and the synthetic provenance conflict as REVIEW. Each case shows evidence hashes, cited findings, and a finalized receipt. Archived records remain available if live Studio reads fail.
 
 ## Testing and network disclosure
 

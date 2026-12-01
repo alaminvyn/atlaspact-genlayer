@@ -6,7 +6,7 @@ GenLayer performs the judgment that requires interpretation. A leader and valida
 
 ## Deployment
 
-[Live application](https://atlaspact.vercel.app/) · [Wallet-free reviewer guide](https://atlaspact.vercel.app/review)
+[Live application](https://atlaspact.vercel.app/) · [How to verify](https://atlaspact.vercel.app/review)
 
 **Target** Hosted Studionet, chain `61999`. It uses real model calls through hosted simulated consensus and resettable state. Public-testnet verification and Builder Program eligibility remain unconfirmed.
 

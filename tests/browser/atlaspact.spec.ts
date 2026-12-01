@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
-test('wallet-free reviewer can open evidence and reproduce the digest', async ({ page }) => {
+test('wallet-free reviewer can open evidence and reproduce the digest', async ({ page }, testInfo) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.setViewportSize({ width: 1440, height: 1024 });
@@ -9,9 +9,17 @@ test('wallet-free reviewer can open evidence and reproduce the digest', async ({
   await expect(page.getByRole('heading', { name: 'Publish with evidence.' })).toBeVisible();
   await expect(page.getByText('Berlin reference release')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: 'artifacts/qa-desktop.png', fullPage: true });
-  await page.getByRole('link', { name: 'Inspect the evidence' }).click();
-  await expect(page.getByRole('heading', { name: 'Reviewer guide' })).toBeVisible();
+  const shells = await page.locator('.header-inner, .hero, .footer-inner').evaluateAll((nodes) =>
+    nodes.map((node) => node.getBoundingClientRect().width));
+  expect(shells).toEqual([1296, 1296, 1296]);
+  await page.screenshot({ path: testInfo.outputPath('home-desktop.png'), fullPage: true });
+  await page.setViewportSize({ width: 2200, height: 1024 });
+  expect((await page.locator('.hero').boundingBox())?.width).toBe(1560);
+  await page.setViewportSize({ width: 1440, height: 1024 });
+  await expect(page.getByRole('link', { name: 'Inspect the evidence' })).toHaveAttribute('href', '/review');
+  await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link')).toHaveCount(2);
+  await page.getByRole('navigation', { name: 'Footer' }).getByRole('link', { name: 'How to verify' }).click();
+  await expect(page.getByRole('heading', { name: 'How to verify' })).toBeVisible();
   await page.getByText('Conflicting provenance', { exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Evidence files' })).toBeVisible();
   await page.locator('summary').filter({ hasText: 'provenance.md' }).click();
@@ -21,25 +29,27 @@ test('wallet-free reviewer can open evidence and reproduce the digest', async ({
   const download = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Snapshot ZIP' }).click();
   expect((await download).suggestedFilename()).toBe('mixed-provenance.zip');
-  await page.screenshot({ path: 'artifacts/qa-evidence.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('evidence-desktop.png'), fullPage: true });
   expect(errors).toEqual([]);
 });
 
-test('mobile navigation and reviewer layout fit without horizontal overflow', async ({ page }) => {
+test('mobile navigation and reviewer layout fit without horizontal overflow', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.getByText('Three release cases')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Release examples' })).toBeVisible();
   await expect(page.getByText('Berlin reference release')).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  await page.screenshot({ path: 'artifacts/qa-mobile.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('home-mobile.png'), fullPage: true });
   await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Registry' }).click();
   await expect(page.getByRole('heading', { name: 'Release registry' })).toBeVisible();
   const deployment = JSON.parse(readFileSync('public/verification/index.json', 'utf8'));
-  if (!deployment.contractAddress) await expect(page.getByText('No live records are available')).toBeVisible();
+  if (!deployment.contractAddress && deployment.records.length === 0) {
+    await expect(page.getByText('No finalized records available.')).toBeVisible();
+  }
 });
 
-test('wallet smoke uses an injected test provider and requests no transaction', async ({ page }) => {
+test('wallet smoke uses an injected test provider and requests no transaction', async ({ page }, testInfo) => {
   await page.addInitScript(() => {
     let linked = false;
     let chain = '0x1';
@@ -60,7 +70,11 @@ test('wallet smoke uses an injected test provider and requests no transaction', 
       },
     });
   });
+  await page.setViewportSize({ width: 1440, height: 1024 });
   await page.goto('/submit');
+  await expect(page.getByRole('heading', { name: 'Release details' })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: testInfo.outputPath('submit-desktop.png'), fullPage: true });
   await page.getByRole('button', { name: 'Connect wallet' }).click();
   await page.getByRole('button', { name: 'Switch network' }).click();
   await expect(page.getByText('Studionet', { exact: true })).toBeVisible();
@@ -71,6 +85,9 @@ test('wallet smoke uses an injected test provider and requests no transaction', 
   const calls = await page.evaluate(() => (window as Window & { atlasRequests: string[] }).atlasRequests);
   expect(calls.filter((method) => method === 'eth_requestAccounts')).toHaveLength(1);
   expect(calls.some((method) => method.startsWith('eth_send'))).toBe(false);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.screenshot({ path: testInfo.outputPath('submit-mobile.png'), fullPage: true });
 });
 
 test('explicit MetaMask selection bypasses Brave’s shared injected alias', async ({ page }) => {

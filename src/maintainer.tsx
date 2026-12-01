@@ -310,11 +310,10 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
   return (
     <div className="maintainer-grid">
       <section className="panel form-panel">
-        <div className="section-kicker">{setup ? 'Registry configuration' : 'Release submission'}</div>
-        <h2>{setup ? 'Register the repository' : 'Assemble the release'}</h2>
+        <h2>{setup ? 'Register the repository' : 'Release details'}</h2>
         <p>{setup
-          ? 'The connected account becomes the sole maintainer of this repository on the hosted simulator.'
-          : 'Use the full commit and the manifest digest. The contract retrieves the corresponding public evidence.'}</p>
+          ? 'The connected wallet becomes the sole maintainer.'
+          : 'Use the full Git commit and manifest SHA-256. The contract fetches the pinned evidence.'}</p>
         {!applicable && <div className="notice">
           {setup ? 'A registry is already configured.' : 'Submission opens when a verified Studionet registry address is configured.'}
         </div>}
@@ -356,7 +355,7 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
                 const item = scenarios.find((candidate) => candidate.slug === event.target.value);
                 if (item) change({ commit: item.commit, artifact: item.artifact, manifest: item.manifest_sha256 });
               }}>
-                <option value="">Load a demonstration release</option>
+                <option value="">Load a release example</option>
                 {scenarios.map((item) => <option key={item.slug} value={item.slug}>{item.title}</option>)}
               </select>
             </label>
@@ -374,9 +373,8 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
         </form>
       </section>
       <section className="panel transaction-panel" aria-live="polite">
-        <div className="section-kicker">Transaction desk</div>
         <h2>Review &amp; confirm</h2>
-        {!review && <p>Inspect the fee deposit and budget before your wallet asks you to sign.</p>}
+        {!review && <p>Review the fee deposit and budget before signing in your wallet.</p>}
         {review && <div className="fee-review">
           <span className="key-label">{setup ? 'Network deployment preset' : 'Budget measured by Studio simulation'}</span>
           <p>Signing wallet: {selectedProvider?.name} · {compact(review.wallet.account, 11, 7)}</p>
