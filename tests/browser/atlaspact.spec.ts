@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 test('wallet-free reviewer can open evidence and reproduce the digest', async ({ page }) => {
@@ -34,7 +35,8 @@ test('mobile navigation and reviewer layout fit without horizontal overflow', as
   await page.screenshot({ path: 'artifacts/qa-mobile.png', fullPage: true });
   await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Registry' }).click();
   await expect(page.getByRole('heading', { name: 'Release registry' })).toBeVisible();
-  await expect(page.getByText('No live records are available')).toBeVisible();
+  const deployment = JSON.parse(readFileSync('public/verification/index.json', 'utf8'));
+  if (!deployment.contractAddress) await expect(page.getByText('No live records are available')).toBeVisible();
 });
 
 test('wallet smoke uses an injected test provider and requests no transaction', async ({ page }) => {
@@ -64,7 +66,8 @@ test('wallet smoke uses an injected test provider and requests no transaction', 
   await expect(page.getByText('Studionet', { exact: true })).toBeVisible();
   await page.getByRole('combobox', { name: 'Scenario' }).selectOption('berlin-reference');
   await expect(page.getByLabel('Git commit')).toHaveValue('ca9e9e29e69e9d11b8d7c83495a33c99e3e08e9f');
-  await expect(page.getByRole('button', { name: 'Review fees' })).toBeDisabled();
+  const deployment = JSON.parse(readFileSync('public/verification/index.json', 'utf8'));
+  if (!deployment.contractAddress) await expect(page.getByRole('button', { name: 'Review fees' })).toBeDisabled();
   const calls = await page.evaluate(() => (window as Window & { atlasRequests: string[] }).atlasRequests);
   expect(calls.filter((method) => method === 'eth_requestAccounts')).toHaveLength(1);
   expect(calls.some((method) => method.startsWith('eth_send'))).toBe(false);

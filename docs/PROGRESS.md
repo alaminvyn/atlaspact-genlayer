@@ -39,3 +39,14 @@ Publish the verified `main` branch to the new public repository. Compare the rem
 - The local wallet patch selects the announced provider, supports owner-initiated reauthorization, scopes the quote to that provider and account, validates before forwarding the single signed request, and captures the hash as soon as the wallet returns it.
 - The repaired local setup in Brave showed the verified Studionet deployment fee review for MetaMask. The retry is staged for the owner to approve. A finalized transaction ID is still required.
 - The public GitHub checkpoint remains `7051327dc9f3ffa4be1716a2db6f649bf279824e`. The current wallet repair is local until a public update is authorized. The original contract source and all fixture commits remain the basis for the deployment.
+
+## Finalized registry checkpoint
+
+- The owner-approved deployment finalized on Hosted Studionet 61999 at `0x17215D75af267d12ECeBf0780461b7FB5ABbD1b3`. Deployment transaction `0xe4160303cd44eedc24a88dcaa409e56cce41d4b583ad1c942485287d32291bbc` returned `FINISHED_WITH_RETURN` with `MAJORITY_AGREE`.
+- The deployed source matched commit `8e969f40a73cadd3ab17d55c4a529713a2503a89` and SHA-256 `f66f38884dbda1c015f6a8fffafdc0ecc9a9f9696e997cd66f25674a03acfdf1`. Finalized `get_config` verified the repository, maintainer, policy version and policy digest. The deployment receipt and readback are in `public/verification/receipts/deployment.json`.
+- The local build now targets the verified deployment. The three previously authorized fixture writes still require separate owner wallet confirmations.
+
+## Finalized release and hosting checkpoint
+
+- The three owner-confirmed Studio transactions finalized and produced the recorded outcomes APPROVED, BLOCKED, and REVIEW. The verification report links each actual transaction, its commit, evidence digest, fee accounting, and finalized state.
+- Wallet-free local production QA passed for live desktop reading and archived mobile fallback. The owner authorized the final GitHub update and a free Vercel production deployment. The preferred hostname is `atlaspact.vercel.app`, subject to availability.

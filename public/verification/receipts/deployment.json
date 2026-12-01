@@ -1,0 +1,81 @@
+{
+  "network": "Hosted Studionet",
+  "chainId": 61999,
+  "environment": "Hosted simulator with simulated consensus",
+  "observedAt": "2026-12-01T10:22:14.167Z",
+  "transaction": "0xe4160303cd44eedc24a88dcaa409e56cce41d4b583ad1c942485287d32291bbc",
+  "explorer": "https://explorer-studio.genlayer.com/tx/0xe4160303cd44eedc24a88dcaa409e56cce41d4b583ad1c942485287d32291bbc",
+  "target": "0x17215D75af267d12ECeBf0780461b7FB5ABbD1b3",
+  "sender": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+  "status": "FINALIZED",
+  "execution": "FINISHED_WITH_RETURN",
+  "consensus": "MAJORITY_AGREE",
+  "consensusVotes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+  },
+  "leaderResults": [
+    {
+      "execution": "SUCCESS",
+      "result": "AAA="
+    },
+    {
+      "execution": "SUCCESS",
+      "result": "AAA="
+    }
+  ],
+  "call": null,
+  "fees": {
+    "deposit": "175000000000112794",
+    "userValue": "0",
+    "distribution": {
+      "leaderTimeunitsAllocation": "100",
+      "validatorTimeunitsAllocation": "200",
+      "appealRounds": "3",
+      "executionBudgetPerRound": "25000000000000000",
+      "totalMessageFees": "0",
+      "rotations": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "maxPriceGenPerTimeUnit": "2",
+      "storageFeeMaxGasPrice": "300000000",
+      "receiptFeeMaxGasPrice": "300000000"
+    },
+    "locked": {
+      "genPerTimeUnit": "1",
+      "storageUnitPrice": "250000000",
+      "receiptGasPrice": "250000000"
+    },
+    "consumed": {
+      "executionConsumed": "78748500000000",
+      "storageFeeUsed": "120500000000",
+      "messageFeesConsumed": "0",
+      "messageFeesBudgetTotal": "0",
+      "leaderTimeunitsUsed": "1",
+      "validatorTimeunitsUsed": "3",
+      "perRound": [
+        {
+          "round": 0,
+          "consensusRound": "Accepted",
+          "leaderTimeunits": "1",
+          "validatorTimeunits": "3",
+          "maxValidatorTimeunits": "1"
+        }
+      ]
+    }
+  },
+  "sourceCommit": "8e969f40a73cadd3ab17d55c4a529713a2503a89",
+  "sourceSha256": "f66f38884dbda1c015f6a8fffafdc0ecc9a9f9696e997cd66f25674a03acfdf1",
+  "registry": {
+    "maintainer": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+    "policy_digest": "9a2ba50120734459418cd316cbe85d672376f32d6ee2bc2caa241cf553af3bf5",
+    "policy_version": "osm-database/1.0",
+    "repository": "alaminvyn/atlaspact-genlayer"
+  }
+}

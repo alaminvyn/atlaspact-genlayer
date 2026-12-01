@@ -1,0 +1,137 @@
+{
+  "network": "Hosted Studionet",
+  "chainId": 61999,
+  "environment": "Hosted simulator with simulated consensus",
+  "observedAt": "2026-12-01T10:20:21.608Z",
+  "transaction": "0xd445e96277ecabb00c09285c86d6ee0721a2c373f7b81d787be9d8e698b5a9e9",
+  "explorer": "https://explorer-studio.genlayer.com/tx/0xd445e96277ecabb00c09285c86d6ee0721a2c373f7b81d787be9d8e698b5a9e9",
+  "target": "0x17215D75af267d12ECeBf0780461b7FB5ABbD1b3",
+  "sender": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+  "status": "FINALIZED",
+  "execution": "FINISHED_WITH_RETURN",
+  "consensus": "MAJORITY_AGREE",
+  "consensusVotes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+  },
+  "leaderResults": [
+    {
+      "execution": "SUCCESS",
+      "result": "AIQEYjNlMTRjYjI0MDhjZjRhMzgzNGQwYzljZWVmYjU3MzYzMzZhNmU2NDIxOTg2MTc2ZjJhMzY3MGRkODZhN2YxZA=="
+    },
+    {
+      "execution": "ERROR",
+      "result": "AmlkbGU="
+    }
+  ],
+  "call": {
+    "method": "submit_release",
+    "args": [
+      "a3001b970071597dccc848d2e02304ce494b395b",
+      "fixtures/restricted-surrogate/dataset.geojson",
+      "5e5a120f899d8f55ef4da0b20c9c5be1269033274550644f47a31544bec040e8"
+    ]
+  },
+  "fees": {
+    "deposit": "721736400112794",
+    "userValue": "0",
+    "distribution": {
+      "leaderTimeunitsAllocation": "100",
+      "validatorTimeunitsAllocation": "200",
+      "appealRounds": "3",
+      "executionBudgetPerRound": "103105200000000",
+      "totalMessageFees": "0",
+      "rotations": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "maxPriceGenPerTimeUnit": "2",
+      "storageFeeMaxGasPrice": "300000000",
+      "receiptFeeMaxGasPrice": "300000000"
+    },
+    "locked": {
+      "genPerTimeUnit": "1",
+      "storageUnitPrice": "250000000",
+      "receiptGasPrice": "250000000"
+    },
+    "consumed": {
+      "executionConsumed": "85697000000000",
+      "storageFeeUsed": "21000000000",
+      "messageFeesConsumed": "0",
+      "messageFeesBudgetTotal": "0",
+      "leaderTimeunitsUsed": "7",
+      "validatorTimeunitsUsed": "11",
+      "perRound": [
+        {
+          "round": 0,
+          "consensusRound": "Accepted",
+          "leaderTimeunits": "7",
+          "validatorTimeunits": "11",
+          "maxValidatorTimeunits": "4"
+        }
+      ]
+    }
+  },
+  "release": {
+    "artifact": "fixtures/restricted-surrogate/dataset.geojson",
+    "commit": "a3001b970071597dccc848d2e02304ce494b395b",
+    "dataset_valid": true,
+    "evidence_digest": "46354576a1b49a954d7440e07f7b886827f05c9a5ec6ec79a4ba3a13e8e45849",
+    "file_hashes": {
+      "fixtures/restricted-surrogate/attribution.md": "3d4de1de376162836592cd4a5a81463ed5ba43270466bf144c909fc7d584f352",
+      "fixtures/restricted-surrogate/dataset.geojson": "a79ddc4c6a95fa2172f4d2e155865c89c5e4775ad123caf824c9456c767d7113",
+      "fixtures/restricted-surrogate/license.md": "6ce4b6f87481372f2c5bdc3430a9612776c2207c68d41cb453a9ed48502bdccf",
+      "fixtures/restricted-surrogate/provenance.md": "e9dc4f84feb9423491ec9c048db8245132e1269c3185afc9cfa663f96fc586bf",
+      "fixtures/restricted-surrogate/release-manifest.json": "5e5a120f899d8f55ef4da0b20c9c5be1269033274550644f47a31544bec040e8"
+    },
+    "findings": {
+      "access": {
+        "file": "release-manifest.json",
+        "line": 7,
+        "passage": "\"access\": \"The full machine-readable derivative is available to recipients as dataset.geojson in this release.\",",
+        "value": "AVAILABLE"
+      },
+      "attribution": {
+        "file": "attribution.md",
+        "line": 2,
+        "passage": "Dataset credit: The hypothetical release credits OpenStreetMap contributors, https://www.openstreetmap.org/copyright, and links to https://opendatacommons.org/licenses/odbl/1-0/.",
+        "value": "PRESENT"
+      },
+      "license": {
+        "file": "license.md",
+        "line": 2,
+        "passage": "Dataset license: In this hypothetical release, dataset.geojson is offered under exclusive closed terms. Redistribution is prohibited.",
+        "value": "RESTRICTED"
+      },
+      "provenance": {
+        "file": "provenance.md",
+        "line": 2,
+        "passage": "Source: For this fictional scenario, the manifest and release both describe dataset.geojson as a public derivative of OpenStreetMap database records.",
+        "value": "CONSISTENT"
+      },
+      "scope": {
+        "file": "provenance.md",
+        "line": 2,
+        "passage": "Source: For this fictional scenario, the manifest and release both describe dataset.geojson as a public derivative of OpenStreetMap database records.",
+        "value": "APPLIES"
+      }
+    },
+    "fixture": true,
+    "id": "b3e14cb2408cf4a3834d0c9ceefb5736336a6e6421986176f2a3670dd86a7f1d",
+    "missing": [],
+    "policy_digest": "9a2ba50120734459418cd316cbe85d672376f32d6ee2bc2caa241cf553af3bf5",
+    "policy_version": "osm-database/1.0",
+    "reasons": [
+      "REDISTRIBUTION_RESTRICTED"
+    ],
+    "repository": "alaminvyn/atlaspact-genlayer",
+    "status": "BLOCKED",
+    "title": "Restricted data terms"
+  },
+  "expectedForComparison": "BLOCKED"
+}

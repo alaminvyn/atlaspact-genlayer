@@ -1,0 +1,138 @@
+{
+  "network": "Hosted Studionet",
+  "chainId": 61999,
+  "environment": "Hosted simulator with simulated consensus",
+  "observedAt": "2026-12-01T10:22:18.586Z",
+  "transaction": "0xe16c2ac7cfbe14ef7519eaffc5f06d32dba7b61b2f87cab2ef2498f3073ca727",
+  "explorer": "https://explorer-studio.genlayer.com/tx/0xe16c2ac7cfbe14ef7519eaffc5f06d32dba7b61b2f87cab2ef2498f3073ca727",
+  "target": "0x17215D75af267d12ECeBf0780461b7FB5ABbD1b3",
+  "sender": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+  "status": "FINALIZED",
+  "execution": "FINISHED_WITH_RETURN",
+  "consensus": "MAJORITY_AGREE",
+  "consensusVotes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+  },
+  "leaderResults": [
+    {
+      "execution": "SUCCESS",
+      "result": "AIQEYjVmN2QzMzQ4MTM5Mjg5YzlmNjE2NzcxYmY1OTgwODUwNGVhYTE3ZDBhNDgyZTlkOGYzNTkwMDNjNWNhYjg1YQ=="
+    },
+    {
+      "execution": "SUCCESS",
+      "result": "AIQEYjVmN2QzMzQ4MTM5Mjg5YzlmNjE2NzcxYmY1OTgwODUwNGVhYTE3ZDBhNDgyZTlkOGYzNTkwMDNjNWNhYjg1YQ=="
+    }
+  ],
+  "call": {
+    "method": "submit_release",
+    "args": [
+      "622372959691fd135181b005cdca9a772747bb98",
+      "fixtures/mixed-provenance/dataset.geojson",
+      "09629ad7437b394ae70b34cbe5cac3f8aac8fab0bbcf8098c518df4d16d03f7e"
+    ]
+  },
+  "fees": {
+    "deposit": "717729600112794",
+    "userValue": "0",
+    "distribution": {
+      "leaderTimeunitsAllocation": "100",
+      "validatorTimeunitsAllocation": "200",
+      "appealRounds": "3",
+      "executionBudgetPerRound": "102532800000000",
+      "totalMessageFees": "0",
+      "rotations": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "maxPriceGenPerTimeUnit": "2",
+      "storageFeeMaxGasPrice": "300000000",
+      "receiptFeeMaxGasPrice": "300000000"
+    },
+    "locked": {
+      "genPerTimeUnit": "1",
+      "storageUnitPrice": "250000000",
+      "receiptGasPrice": "250000000"
+    },
+    "consumed": {
+      "executionConsumed": "85220000000000",
+      "storageFeeUsed": "20000000000",
+      "messageFeesConsumed": "0",
+      "messageFeesBudgetTotal": "0",
+      "leaderTimeunitsUsed": "2",
+      "validatorTimeunitsUsed": "14",
+      "perRound": [
+        {
+          "round": 0,
+          "consensusRound": "Accepted",
+          "leaderTimeunits": "2",
+          "validatorTimeunits": "14",
+          "maxValidatorTimeunits": "6"
+        }
+      ]
+    }
+  },
+  "release": {
+    "artifact": "fixtures/mixed-provenance/dataset.geojson",
+    "commit": "622372959691fd135181b005cdca9a772747bb98",
+    "dataset_valid": true,
+    "evidence_digest": "d29053acaa77aca70251ca923787cde3ff97310966c78c498dc54a6d165c1229",
+    "file_hashes": {
+      "fixtures/mixed-provenance/attribution.md": "6e184567c2f8ffeeab30c7f5c695ba5669d23e136f141c33d1f80cc4023459ca",
+      "fixtures/mixed-provenance/dataset.geojson": "326000a9b6e81a3b06ad86882eef5c7064427a3c546b715a5236674f9f04f404",
+      "fixtures/mixed-provenance/license.md": "68197cfa6a0f3c0a17cdd1540d483bd4d9ba065fd736eced8773497edef6ffae",
+      "fixtures/mixed-provenance/provenance.md": "a0d4d12d0a808ac25760c0f21cc9a07fdba5993a3d4474307e003300d0a9f2ee",
+      "fixtures/mixed-provenance/release-manifest.json": "09629ad7437b394ae70b34cbe5cac3f8aac8fab0bbcf8098c518df4d16d03f7e"
+    },
+    "findings": {
+      "access": {
+        "file": "release-manifest.json",
+        "line": 7,
+        "passage": "\"access\": \"The full machine-readable derivative is available to recipients as dataset.geojson in this release.\",",
+        "value": "AVAILABLE"
+      },
+      "attribution": {
+        "file": "attribution.md",
+        "line": 2,
+        "passage": "Dataset credit: The hypothetical release provides no OpenStreetMap attribution.",
+        "value": "ABSENT"
+      },
+      "license": {
+        "file": "license.md",
+        "line": 2,
+        "passage": "Dataset license: The hypothetical release supplies no license statement specific to dataset.geojson.",
+        "value": "UNKNOWN"
+      },
+      "provenance": {
+        "file": "provenance.md",
+        "line": 2,
+        "passage": "Source: The provenance notes identify only a fictional partner feed. The manifest claims a mix of OpenStreetMap and partner records. No source mapping reconciles them.",
+        "value": "CONFLICT"
+      },
+      "scope": {
+        "file": "provenance.md",
+        "line": 2,
+        "passage": "Source: The provenance notes identify only a fictional partner feed. The manifest claims a mix of OpenStreetMap and partner records. No source mapping reconciles them.",
+        "value": "UNCERTAIN"
+      }
+    },
+    "fixture": true,
+    "id": "b5f7d3348139289c9f616771bf59808504eaa17d0a482e9d8f359003c5cab85a",
+    "missing": [],
+    "policy_digest": "9a2ba50120734459418cd316cbe85d672376f32d6ee2bc2caa241cf553af3bf5",
+    "policy_version": "osm-database/1.0",
+    "reasons": [
+      "PROVENANCE_CONFLICT",
+      "ODBL_SCOPE_UNCERTAIN"
+    ],
+    "repository": "alaminvyn/atlaspact-genlayer",
+    "status": "REVIEW",
+    "title": "Conflicting provenance"
+  },
+  "expectedForComparison": "REVIEW"
+}

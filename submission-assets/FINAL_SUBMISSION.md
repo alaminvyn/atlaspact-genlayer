@@ -10,9 +10,9 @@
 | Public GitHub repository | [alaminvyn/atlaspact-genlayer](https://github.com/alaminvyn/atlaspact-genlayer) |
 | Technology | GenLayer Intelligent Contract, GenVM Python v0.4.0, TypeScript, React, Vite, GenLayerJS and official Transaction Kit |
 | Network | Hosted Studionet, chain ID 61999 |
-| Contract and explorer | Pending actual deployment |
-| Transaction evidence | Pending actual finalized scenario receipts |
-| Final source commit | Pending final verification checkpoint |
+| Contract and explorer | [0x17215D75af267d12ECeBf0780461b7FB5ABbD1b3](https://explorer-studio.genlayer.com/address/0x17215D75af267d12ECeBf0780461b7FB5ABbD1b3) |
+| Transaction evidence | [Deployment and three finalized receipts](../docs/VERIFICATION.md) |
+| Final source commit | Contract source `8e969f40a73cadd3ab17d55c4a529713a2503a89`; production frontend revision to be recorded after hosting verification |
 
 ## One-liner
 
@@ -36,4 +36,4 @@ The Berlin release should be APPROVED, the synthetic redistribution conflict BLO
 
 ## Testing and network disclosure
 
-The direct-mode suite checks deterministic controls and leader/validator replay with mocked outputs. Hosted Studionet runs real model calls in a resettable simulator with simulated consensus. Public-testnet verification and Studio-only Builder eligibility remain unconfirmed. Actual hosted receipts and independently verified execution will be listed after the authorized run.
+The direct-mode suite checks deterministic controls and leader/validator replay with mocked outputs. Hosted Studionet runs real model calls in a resettable simulator with simulated consensus. Public-testnet verification and Studio-only Builder eligibility remain unconfirmed. The deployment and all three submissions finalized with successful execution and simulated majority agreement. The captured receipts and finalized state are linked above.

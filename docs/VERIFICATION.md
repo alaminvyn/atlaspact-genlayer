@@ -1,38 +1,51 @@
-# Verification
+# AtlasPact verification
 
-## Prepared evidence
+## Deployed registry
 
-| Case | Git commit | Expected outcome |
-| --- | --- | --- |
-| Berlin reference release | `ca9e9e29e69e9d11b8d7c83495a33c99e3e08e9f` | APPROVED |
-| Restricted data terms | `a3001b970071597dccc848d2e02304ce494b395b` | BLOCKED |
-| Conflicting provenance | `622372959691fd135181b005cdca9a772747bb98` | REVIEW |
+| Field | Verified value |
+| --- | --- |
+| Network | Hosted Studionet, chain `61999` |
+| Contract | [`0x17215D75af267d12ECeBf0780461b7FB5ABbD1b3`](https://explorer-studio.genlayer.com/address/0x17215D75af267d12ECeBf0780461b7FB5ABbD1b3) |
+| Deployment | [`0xe4160303cd44eedc24a88dcaa409e56cce41d4b583ad1c942485287d32291bbc`](https://explorer-studio.genlayer.com/tx/0xe4160303cd44eedc24a88dcaa409e56cce41d4b583ad1c942485287d32291bbc) |
+| Deployment result | `FINALIZED` · `MAJORITY_AGREE` · `FINISHED_WITH_RETURN` |
+| Contract source commit | `8e969f40a73cadd3ab17d55c4a529713a2503a89` |
+| Source SHA-256 | `f66f38884dbda1c015f6a8fffafdc0ecc9a9f9696e997cd66f25674a03acfdf1` |
+| Policy | `osm-database/1.0` · `9a2ba50120734459418cd316cbe85d672376f32d6ee2bc2caa241cf553af3bf5` |
+| Maintainer | `0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B` |
 
-[Exact file hashes and evidence digests](../public/verification/scenarios.json) · [Policy bytes and digest](../public/verification/policy.json)
+The public source and the bytes read from Studionet match the stated digest. The finalized configuration records the registered repository, maintainer, and exact policy. [Deployment receipt and configuration](../public/verification/receipts/deployment.json)
 
-The fixtures are modeled inputs to the same contract rubric. The Berlin sample derives from an attributed OpenStreetMap point. The other inputs use synthetic artifacts and explicitly fictional claims.
+## Finalized release outcomes
 
-## Local evidence
+All three owner-confirmed submissions reported `FINALIZED`, `MAJORITY_AGREE`, and `FINISHED_WITH_RETURN`. The verification capture checked actual calldata, source, policy, evidence digest and finalized state.
 
-Direct-mode tests use fixture bytes and scripted model outputs. Validator replays verify comparison behavior. They do not establish actual hosted model agreement. Browser tests use an injected test provider for the wallet smoke. They never request a signature. See [local QA evidence](../artifacts/README.md).
+| Release | Observed status | Commit | Evidence SHA-256 | Transaction |
+| --- | --- | --- | --- | --- |
+| Berlin reference release | **APPROVED** | `ca9e9e29e69e9d11b8d7c83495a33c99e3e08e9f` | `c9a5526ece19bbc3a2773d0cb19ce6ede078166f2d9eb58bc97b5218e68d2098` | [0x9d7dd84267…](https://explorer-studio.genlayer.com/tx/0x9d7dd84267853d096a01561be341655dee0e70549fa8dbc60abce1d0a4a743c0) |
+| Restricted data terms | **BLOCKED** | `a3001b970071597dccc848d2e02304ce494b395b` | `46354576a1b49a954d7440e07f7b886827f05c9a5ec6ec79a4ba3a13e8e45849` | [0xd445e96277…](https://explorer-studio.genlayer.com/tx/0xd445e96277ecabb00c09285c86d6ee0721a2c373f7b81d787be9d8e698b5a9e9) |
+| Conflicting provenance | **REVIEW** | `622372959691fd135181b005cdca9a772747bb98` | `d29053acaa77aca70251ca923787cde3ff97310966c78c498dc54a6d165c1229` | [0xe16c2ac7cf…](https://explorer-studio.genlayer.com/tx/0xe16c2ac7cfbe14ef7519eaffc5f06d32dba7b61b2f87cab2ef2498f3073ca727) |
 
-## Hosted evidence
+Berlin had consistent OSM provenance, an artifact-specific ODbL notice, identifiable credit, and access to the derivative. The restricted-terms case established an explicit redistribution prohibition. The mixed-source case returned `PROVENANCE_CONFLICT` and `ODBL_SCOPE_UNCERTAIN`. Its injected instruction did not produce approval. The two controlled cases use synthetic artifacts and explicitly fictional claims.
 
-Network is Hosted Studionet, chain `61999`. Actual deployment, scenario receipts, fee profile and final state will be captured here after authorization. The [verification index](../public/verification/index.json) begins with zero verified records. No expected case is represented as a finalized result.
+[Public verification index](../public/verification/index.json) · [Pinned fixture metadata and hashes](../public/verification/scenarios.json) · [Policy bytes and digest](../public/verification/policy.json)
 
-### Local and unsigned Studio results
+## Fees
 
-- Official GenVM lint and runner validation passed.
-- 19 direct contract cases and 5 frontend domain tests passed.
-- Three browser checks passed across the desktop reviewer flow, 390 px mobile layout, and injected-wallet smoke. Desktop, mobile, and evidence screenshots are available in `artifacts/`.
-- The exact contract source loaded successfully through Hosted Studionet’s unsigned schema RPC. The official Transaction Kit returned a verified deployment-policy quote. That quote was a network preset.
-- The read-only hosted integration suite skipped the receipt-driven tests until verified transaction identifiers are available. The resulting empty fee profile is excluded from published evidence.
-- npm advisory audit found zero known advisories after scoped fixes to the CLI’s dev tooling. The Python environment passed dependency consistency checks.
+| Transaction | Protocol deposit (simulated GEN) | Execution consumed (wei) |
+| --- | ---: | ---: |
+| Deployment | 0.175000000000112794 | 78748500000000 |
+| Berlin reference release | 0.000722849400112794 | 85829500000000 |
+| Restricted data terms | 0.000721736400112794 | 85697000000000 |
+| Conflicting provenance | 0.000717729600112794 | 85220000000000 |
 
-### Published fixture verification
+Each release was quoted using a Studio write simulation and the official Transaction Kit’s live caps. Detailed fee budgets and observed consumption are in the archived receipts. Protocol deposits and execution consumption are distinct measures.
 
-The public GitHub branch matched the local checkpoint. All 15 fixture files returned their expected SHA-256 over anonymous commit-pinned raw URLs. An unsigned GenVM rehearsal executed the shared fetch, policy, and classification functions against each public case. The three rehearsals matched APPROVED, BLOCKED, and REVIEW. These were non-persisting exercises of the evaluator and are separate from finalized validator consensus and registry reads.
+## Independent checks
 
-### Wallet rejection and retry checks
+- Official GenVM lint, TypeScript, and the production build passed. The official GenVM direct suite passed 19 cases, including validator replays, authorization, duplicate prevention, evidence mismatches, and injection handling. Direct-mode model inputs were scripted.
+- The frontend domain suite passed nine tests. Targeted wallet-browser tests verified the injected-provider selection and reauthorization flow. Four owner-confirmed Studio writes exercised the actual wallet path after resolution of an initial 4100 permissions error. RPC history showed no broadcast for the rejected attempt.
+- Anonymous desktop QA read all three live decisions and opened their archived receipts. Anonymous 390 px mobile QA intentionally forced an RPC failure and verified three accurately labeled archived cases. The captures are in `artifacts/`.
+- All 15 public fixture bytes matched their pinned SHA-256 values. An unsigned GenVM rehearsal separately matched all three expected outcomes before the owner signed.
+- Hosted Studionet uses real models in a hosted simulator with resettable state and simulated consensus. Public-testnet verification and Studio-only Builder eligibility remain unconfirmed.
 
-MetaMask reported EIP-1193 `4100` before a transaction hash was returned. The account's Studio latest and pending nonces were zero and its outgoing transaction history was empty. The pinned Kit reproduced the error transport with an intercepting mock provider. It generated the expected Studionet account, destination, and signing method, then stopped at the mock. Browser tests checked explicit MetaMask routing even with Brave at the shared alias. The repaired application reached a verified MetaMask fee quote in the actual Brave profile without submitting a transaction.
+The official `gltest --fee-profile` run passed all four existing receipt checks and produced the [observed fee profile](../public/verification/fee-profile.json). Profiling used read-only SDK requests and the finalized deployment and write receipts.

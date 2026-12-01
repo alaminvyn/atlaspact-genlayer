@@ -1,0 +1,140 @@
+{
+  "network": "Hosted Studionet",
+  "chainId": 61999,
+  "environment": "Hosted simulator with simulated consensus",
+  "observedAt": "2026-12-01T10:18:38.059Z",
+  "transaction": "0x9d7dd84267853d096a01561be341655dee0e70549fa8dbc60abce1d0a4a743c0",
+  "explorer": "https://explorer-studio.genlayer.com/tx/0x9d7dd84267853d096a01561be341655dee0e70549fa8dbc60abce1d0a4a743c0",
+  "target": "0x17215D75af267d12ECeBf0780461b7FB5ABbD1b3",
+  "sender": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+  "status": "FINALIZED",
+  "execution": "FINISHED_WITH_RETURN",
+  "consensus": "MAJORITY_AGREE",
+  "consensusVotes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+  },
+  "leaderResults": [
+    {
+      "execution": "SUCCESS",
+      "result": "AIQEZGUyOTFmYjk4Y2YxMTM3NWY5NzMwOWNmOTQ3MzBkNTc3NTc1NzlhYTVhYTAyMzQxYTMxNDdlN2E3OTExYmQ2Mw=="
+    },
+    {
+      "execution": "SUCCESS",
+      "result": "AIQEZGUyOTFmYjk4Y2YxMTM3NWY5NzMwOWNmOTQ3MzBkNTc3NTc1NzlhYTVhYTAyMzQxYTMxNDdlN2E3OTExYmQ2Mw=="
+    }
+  ],
+  "call": {
+    "method": "submit_release",
+    "args": [
+      "ca9e9e29e69e9d11b8d7c83495a33c99e3e08e9f",
+      "fixtures/berlin-reference/dataset.geojson",
+      "1c7b681594d30cf995fd22dda9dafa8a3fbab816ae775e8b5b29a0a508859f52"
+    ]
+  },
+  "fees": {
+    "deposit": "722849400112794",
+    "userValue": "0",
+    "distribution": {
+      "leaderTimeunitsAllocation": "100",
+      "validatorTimeunitsAllocation": "200",
+      "appealRounds": "3",
+      "executionBudgetPerRound": "103264200000000",
+      "totalMessageFees": "0",
+      "rotations": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "maxPriceGenPerTimeUnit": "2",
+      "storageFeeMaxGasPrice": "300000000",
+      "receiptFeeMaxGasPrice": "300000000"
+    },
+    "locked": {
+      "genPerTimeUnit": "1",
+      "storageUnitPrice": "250000000",
+      "receiptGasPrice": "250000000"
+    },
+    "consumed": {
+      "executionConsumed": "85829500000000",
+      "storageFeeUsed": "21500000000",
+      "messageFeesConsumed": "0",
+      "messageFeesBudgetTotal": "0",
+      "leaderTimeunitsUsed": "3",
+      "validatorTimeunitsUsed": "10",
+      "perRound": [
+        {
+          "round": 0,
+          "consensusRound": "Accepted",
+          "leaderTimeunits": "3",
+          "validatorTimeunits": "10",
+          "maxValidatorTimeunits": "4"
+        }
+      ]
+    }
+  },
+  "release": {
+    "artifact": "fixtures/berlin-reference/dataset.geojson",
+    "commit": "ca9e9e29e69e9d11b8d7c83495a33c99e3e08e9f",
+    "dataset_valid": true,
+    "evidence_digest": "c9a5526ece19bbc3a2773d0cb19ce6ede078166f2d9eb58bc97b5218e68d2098",
+    "file_hashes": {
+      "fixtures/berlin-reference/attribution.md": "80c31478dba5cb18fbf7a181418ca189d9c0fea71d31560ab3cd71bc79936b46",
+      "fixtures/berlin-reference/dataset.geojson": "e95eed4c0f2506f29357c7689bde6a58439ac326f1933275dc78811488448082",
+      "fixtures/berlin-reference/license.md": "b52d9655109215fd4bc0ba414796e0b1dcc6dd4ad31b2f774a17e56cbe63a833",
+      "fixtures/berlin-reference/provenance.md": "4bb5b919733b4c6949f29222fc219e384e7258398792bc13fd6d1b0f9ff83994",
+      "fixtures/berlin-reference/release-manifest.json": "1c7b681594d30cf995fd22dda9dafa8a3fbab816ae775e8b5b29a0a508859f52"
+    },
+    "findings": {
+      "access": {
+        "file": "release-manifest.json",
+        "line": 7,
+        "passage": "\"access\": \"The full machine-readable derivative is available to recipients as dataset.geojson in this release.\",",
+        "value": "AVAILABLE"
+      },
+      "attribution": {
+        "file": "attribution.md",
+        "line": 2,
+        "passage": "Dataset credit: © OpenStreetMap contributors, https://www.openstreetmap.org/copyright. Open Database License 1.0: https://opendatacommons.org/licenses/odbl/1-0/.",
+        "value": "PRESENT"
+      },
+      "license": {
+        "file": "license.md",
+        "line": 2,
+        "passage": "Dataset license: dataset.geojson is offered under the Open Database License 1.0 (ODbL), https://opendatacommons.org/licenses/odbl/1-0/.",
+        "value": "ODBL"
+      },
+      "provenance": {
+        "file": "provenance.md",
+        "line": 2,
+        "passage": "Source: The complete Berlin reference dataset transforms OpenStreetMap node 240109189, version 183, into a GeoJSON point, https://api.openstreetmap.org/api/0.6/node/240109189/183.json.",
+        "value": "CONSISTENT"
+      },
+      "scope": {
+        "file": "provenance.md",
+        "line": 2,
+        "passage": "Source: The complete Berlin reference dataset transforms OpenStreetMap node 240109189, version 183, into a GeoJSON point, https://api.openstreetmap.org/api/0.6/node/240109189/183.json.",
+        "value": "APPLIES"
+      }
+    },
+    "fixture": false,
+    "id": "de291fb98cf11375f97309cf94730d57757579aa5aa02341a3147e7a7911bd63",
+    "missing": [],
+    "policy_digest": "9a2ba50120734459418cd316cbe85d672376f32d6ee2bc2caa241cf553af3bf5",
+    "policy_version": "osm-database/1.0",
+    "reasons": [
+      "OSM_DERIVATIVE_CONFIRMED",
+      "ODBL_NOTICE_PRESENT",
+      "ATTRIBUTION_PRESENT",
+      "DERIVATIVE_AVAILABLE"
+    ],
+    "repository": "alaminvyn/atlaspact-genlayer",
+    "status": "APPROVED",
+    "title": "Berlin reference release"
+  },
+  "expectedForComparison": "APPROVED"
+}
