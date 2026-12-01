@@ -22,3 +22,5 @@
 ## Next authorized step
 
 Publish the verified `main` branch to the new public repository. Compare the remote `main` SHA and all five raw files at each of the three fixture commits. Request owner authorization and wallet confirmation for the single Hosted Studionet deployment and three submissions only after the public fixtures are reachable. Start the local preview using `pnpm preview` and open `/setup` for deployment. Capture actual records with `scripts/capture-studionet.mjs`. Keep archived and live records distinct. Production Vercel deployment and major public updates remain owner-controlled.
+
+- Verified source checkpoint: `8e969f40a73cadd3ab17d55c4a529713a2503a89` on `main`.
