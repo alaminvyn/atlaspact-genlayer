@@ -1,5 +1,7 @@
 # AtlasPact verification
 
+[Public reviewer guide](https://atlaspact.vercel.app/review) · [Hosted verification index](https://atlaspact.vercel.app/verification/index.json) · [Hosted fee profile](https://atlaspact.vercel.app/verification/fee-profile.json)
+
 ## Deployed registry
 
 | Field | Verified value |
@@ -44,7 +46,8 @@ Each release was quoted using a Studio write simulation and the official Transac
 
 - Official GenVM lint, TypeScript, and the production build passed. The official GenVM direct suite passed 19 cases, including validator replays, authorization, duplicate prevention, evidence mismatches, and injection handling. Direct-mode model inputs were scripted.
 - The frontend domain suite passed nine tests. Targeted wallet-browser tests verified the injected-provider selection and reauthorization flow. Four owner-confirmed Studio writes exercised the actual wallet path after resolution of an initial 4100 permissions error. RPC history showed no broadcast for the rejected attempt.
-- Anonymous desktop QA read all three live decisions and opened their archived receipts. Anonymous 390 px mobile QA intentionally forced an RPC failure and verified three accurately labeled archived cases. The captures are in `artifacts/`.
+- Fresh, wallet-free 1440 px and 390 px browsers on Vercel both opened the three live decisions and independently reproduced each evidence digest. On desktop the three hosted receipts and snapshot ZIPs matched the source bytes. Mobile also verified all three archived labels during a deliberately simulated Studio RPC outage. [Desktop capture](../artifacts/qa-production-desktop.png) · [Mobile capture](../artifacts/qa-production-mobile.png)
+- Anonymous HTTP requests confirmed direct reviewer, registry, and policy routes plus the separate verification index, fee profile, deployment receipt, and logo files. The Vercel Hobby deployment used a Git archive of the exact production source revision. [Production source revision](https://github.com/alaminvyn/atlaspact-genlayer/commit/be5cde5c30fab4727bf9532e57d6c3a2dc71cf89)
 - All 15 public fixture bytes matched their pinned SHA-256 values. An unsigned GenVM rehearsal separately matched all three expected outcomes before the owner signed.
 - Hosted Studionet uses real models in a hosted simulator with resettable state and simulated consensus. Public-testnet verification and Studio-only Builder eligibility remain unconfirmed.
 

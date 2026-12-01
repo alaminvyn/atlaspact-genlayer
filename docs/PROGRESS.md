@@ -8,8 +8,8 @@
 
 ## Resume
 
-- Work in this dedicated checkout on `main`. Run `git status --short --branch` and `git log -4 --oneline` to confirm the checkpoint.
-- This initial checkpoint carries no public identifiers or transaction evidence. Update this file as tests and deployments are verified.
+- Work in this dedicated checkout on `main`. Run `git status --short --branch` and `git log -4 --oneline` to confirm the checkpoint. The latest section below records the current state.
+- The contract deployment and three submissions are complete. Verify their preserved records using `docs/VERIFICATION.md` and `public/verification/`. The section headings below preserve the order of earlier checkpoints.
 
 ## Verified local checkpoint
 
@@ -19,7 +19,7 @@
 - The owner authorized initial public GitHub publication to the signed-in personal account after local checks. The authenticated GitHub login is `alaminvyn`. Studionet sends and Vercel production deployment require separate authorization.
 - Active time at this checkpoint is estimated at 1 h 10 min including prior assessments. About 4 h 50 min of the original approved budget remains.
 
-## Next authorized step
+## Initial publication plan
 
 Publish the verified `main` branch to the new public repository. Compare the remote `main` SHA and all five raw files at each of the three fixture commits. Request owner authorization and wallet confirmation for the single Hosted Studionet deployment and three submissions only after the public fixtures are reachable. Start the local preview using `pnpm preview` and open `/setup` for deployment. Capture actual records with `scripts/capture-studionet.mjs`. Keep archived and live records distinct. Production Vercel deployment and major public updates remain owner-controlled.
 
@@ -50,3 +50,11 @@ Publish the verified `main` branch to the new public repository. Compare the rem
 
 - The three owner-confirmed Studio transactions finalized and produced the recorded outcomes APPROVED, BLOCKED, and REVIEW. The verification report links each actual transaction, its commit, evidence digest, fee accounting, and finalized state.
 - Wallet-free local production QA passed for live desktop reading and archived mobile fallback. The owner authorized the final GitHub update and a free Vercel production deployment. The preferred hostname is `atlaspact.vercel.app`, subject to availability.
+- Public GitHub `main` was independently confirmed at `be5cde5c30fab4727bf9532e57d6c3a2dc71cf89`. Anonymous downloads matched the verification index, fee profile, four receipts, and portal logo byte for byte.
+
+## Production delivery
+
+- Vercel Hobby deployed [AtlasPact](https://atlaspact.vercel.app/) from a Git archive of `be5cde5c30fab4727bf9532e57d6c3a2dc71cf89` after the owner's authorization. Vercel Drop used the public revision without new GitHub App access. The project has no Git-triggered auto-deploy.
+- Anonymous production desktop and mobile QA verified all three live decisions, reproduced the evidence digests and checked for horizontal overflow. The mobile fallback passed with Studio RPC deliberately blocked. Production screenshots and the verification report are preserved in Git.
+- The submission package has the production URL, public evidence, exact source revisions, and the verified 1024 × 1024 transparent PNG. It fits all three field limits. The readiness verdict is CONDITIONAL GO pending confirmation that the Builder Program accepts Hosted Studionet. Submission belongs to the owner.
+- Estimated active work was about 2 hours including the feasibility allowance, leaving about 4 hours of the original budget. Exact active time is unavailable. AtlasPact delivery is complete. Use the submission package and the public reviewer guide for owner review.

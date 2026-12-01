@@ -6,6 +6,8 @@ GenLayer performs the judgment that requires interpretation. A leader and valida
 
 ## Deployment
 
+[Live application](https://atlaspact.vercel.app/) · [Wallet-free reviewer guide](https://atlaspact.vercel.app/review)
+
 **Target** Hosted Studionet, chain `61999`. It uses real model calls through hosted simulated consensus and resettable state. Public-testnet verification and Builder Program eligibility remain unconfirmed.
 
 The current contract identity, receipts and release records are in [the public verification index](public/verification/index.json) and [verification report](docs/VERIFICATION.md). The Studio registry finalized its deployment and all three fixture submissions. Berlin was APPROVED, the restricted-terms case was BLOCKED, and the mixed-provenance case was REVIEW. [Studio contract](https://explorer-studio.genlayer.com/address/0x17215D75af267d12ECeBf0780461b7FB5ABbD1b3)

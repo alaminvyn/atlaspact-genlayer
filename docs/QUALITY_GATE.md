@@ -1,6 +1,8 @@
 # Submission readiness
 
-**Verdict: HOLD until the production site is independently checked.**
+**Verdict — CONDITIONAL GO.** The public site and reviewer workflow passed. The remaining condition is whether the Builder Program accepts a Hosted Studionet-only deployment.
+
+This audit independently verified public hosting, GitHub publication, packaged evidence, and submission assets. Contract tests, owner-confirmed transactions, and the fee profiler retain their prior verified results.
 
 | Criterion | Status | Evidence |
 | --- | --- | --- |
@@ -17,11 +19,12 @@
 | Positive, negative, and ambiguous scenarios | PASS | Actual finalized APPROVED, BLOCKED, and REVIEW case records. |
 | Premium original visual design | PASS | Original cartography, editorial typography, logo, and responsive layouts. |
 | Verified portal logo | PASS | Transparent PNG, 1024 × 1024, 31,074 bytes. |
-| Desktop and mobile verification | PASS | Local production browser tests and persistent screenshots. |
-| Anonymous public website | PARTIAL | Anonymous local live and archived flows passed. Public hosting verification is pending. |
+| Desktop and mobile verification | PASS | Fresh 1440 px and 390 px browser sessions on production reproduced the three live decisions and evidence digests without horizontal overflow. Mobile also passed the archived fallback check. |
+| Anonymous public website | PASS | The Vercel production site, direct scenario routes, receipts, and snapshots worked without sign-in or a wallet. [Reviewer guide](https://atlaspact.vercel.app/review) |
 | Contract and source consistency | PASS | The deployed source matched the exact public Git bytes and finalized policy digest. |
-| Public GitHub source | PARTIAL | The initial source is public. The final reviewer bundle is ready for the approved update. |
+| Public GitHub source | PASS | Anonymous downloads matched the local verification index, fee profile, four receipts, and logo byte for byte. [Production source revision](https://github.com/alaminvyn/atlaspact-genlayer/commit/be5cde5c30fab4727bf9532e57d6c3a2dc71cf89) |
 | Actual verification links | PASS | The receipt index contains the Studio contract and all four actual transaction hashes. |
 | Reviewer instructions | PASS | Exact wallet-free walkthrough with evidence download and digest reproduction. |
-| Submission fields | PARTIAL | Character counts, assets, and contract evidence passed. Production URL confirmation remains. |
+| Submission fields | PASS | The production URL, source revision, contract links, and logo were verified. Text fields fit their limits at 141/180, 560/1000, and 293/500 characters. Portal categories are recommendations for the owner. |
 | Network and legal limitations | PASS | Application and documentation disclose simulation, resettable state, and scope. |
+| Builder Program acceptance of Hosted Studionet | PARTIAL | Public-testnet verification and acceptance of a Studio-only submission remain unconfirmed. |
