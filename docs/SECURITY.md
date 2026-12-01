@@ -15,3 +15,5 @@ The signer is an injected browser wallet. AtlasPact never requests wallet secret
 ## Environment
 
 Hosted Studionet runs model-backed Intelligent Contracts in a hosted simulator. Its simulated state may reset. Separate live and archived views preserve the distinction between a current RPC response and a historic capture. A release decision is a limited registry action under the versioned rubric. Legal certification, external publication controls, independent public operators, and durable production settlement are outside this pilot.
+
+The browser discovers injected wallets through EIP-6963 and uses the selected provider through both fee review and signing. The EIP-1193 signing boundary rechecks the account, chain and fixed Studio destination and forwards one authorized transaction request. It records a returned hash before receipt polling to allow recovery after an RPC interruption. A `4100` permission refusal invalidates the quote and requires user-initiated reauthorization.

@@ -187,6 +187,8 @@ h3 { font-size: 1.57rem; line-height: 1.12; letter-spacing: -.032em; }
 .wallet-box { margin-block: 16px; display: flex; justify-content: space-between; align-items: center; gap: 9px; padding: 11px; background: #eaf0e4; border: 1px solid #d7e1d3; border-radius: 5px; }
 .wallet-box > div { min-width: 0; }
 .wallet-box strong { display: block; overflow-wrap: anywhere; }
+.wallet-choice { margin-top: 15px; }
+.wallet-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 6px; }
 .form { display: grid; gap: 13px; }
 .form label { display: grid; gap: 6px; font-size: .88rem; font-weight: 800; }
 .form input, .form select { min-height: 44px; min-width: 0; color: var(--forest); background: var(--paper); border: 1px solid #b9c8ba; border-radius: 4px; padding: 9px 10px; font-size: .88rem; }

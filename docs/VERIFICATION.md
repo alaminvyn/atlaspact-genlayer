@@ -28,3 +28,11 @@ Network is Hosted Studionet, chain `61999`. Actual deployment, scenario receipts
 - The exact contract source loaded successfully through Hosted Studionet’s unsigned schema RPC. The official Transaction Kit returned a verified deployment-policy quote. That quote was a network preset.
 - The read-only hosted integration suite skipped the receipt-driven tests until verified transaction identifiers are available. The resulting empty fee profile is excluded from published evidence.
 - npm advisory audit found zero known advisories after scoped fixes to the CLI’s dev tooling. The Python environment passed dependency consistency checks.
+
+### Published fixture verification
+
+The public GitHub branch matched the local checkpoint. All 15 fixture files returned their expected SHA-256 over anonymous commit-pinned raw URLs. An unsigned GenVM rehearsal executed the shared fetch, policy, and classification functions against each public case. The three rehearsals matched APPROVED, BLOCKED, and REVIEW. These were non-persisting exercises of the evaluator and are separate from finalized validator consensus and registry reads.
+
+### Wallet rejection and retry checks
+
+MetaMask reported EIP-1193 `4100` before a transaction hash was returned. The account's Studio latest and pending nonces were zero and its outgoing transaction history was empty. The pinned Kit reproduced the error transport with an intercepting mock provider. It generated the expected Studionet account, destination, and signing method, then stopped at the mock. Browser tests checked explicit MetaMask routing even with Brave at the shared alias. The repaired application reached a verified MetaMask fee quote in the actual Brave profile without submitting a transaction.

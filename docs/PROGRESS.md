@@ -24,3 +24,18 @@
 Publish the verified `main` branch to the new public repository. Compare the remote `main` SHA and all five raw files at each of the three fixture commits. Request owner authorization and wallet confirmation for the single Hosted Studionet deployment and three submissions only after the public fixtures are reachable. Start the local preview using `pnpm preview` and open `/setup` for deployment. Capture actual records with `scripts/capture-studionet.mjs`. Keep archived and live records distinct. Production Vercel deployment and major public updates remain owner-controlled.
 
 - Verified source checkpoint: `8e969f40a73cadd3ab17d55c4a529713a2503a89` on `main`.
+
+## Published evidence and rehearsal
+
+- GitHub publication is verified at [alaminvyn/atlaspact-genlayer](https://github.com/alaminvyn/atlaspact-genlayer). Remote and local `main` matched `7051327dc9f3ffa4be1716a2db6f649bf279824e`. Anonymous fetches reproduced all 15 pinned file hashes across the three fixture commits.
+- The owner authorized one Hosted Studionet deployment and three fixture submissions. All wallet signatures remain owner actions. The setup page is open in Brave on `http://127.0.0.1:4183/setup` with the correct repository and a verified simulated GEN fee quote.
+- Three unsigned, non-persisting GenVM rehearsals using the public fixture bytes matched APPROVED, BLOCKED, and REVIEW. They exercise model-backed evaluation and provide no finalized registry state or transaction receipt.
+- Actual deployment capture requires the finalized transaction ID. Once captured, rebuild the local preview with the generated index, open `/submit`, and finish the three rehearsed submissions with the same maintainer wallet.
+
+## Wallet retry checkpoint
+
+- The first wallet attempt returned EIP-1193 `4100` at `eth_sendTransaction`. MetaMask showed no Studionet activity. The intended account's latest and pending nonces were zero, and Studio account history contained no outgoing transaction.
+- The Brave default is Extensions with Brave Wallet fallback. Actual EIP-6963 discovery on the refreshed local application identified MetaMask. The former provider's identity at the time of rejection could not be established retrospectively.
+- The local wallet patch selects the announced provider, supports owner-initiated reauthorization, scopes the quote to that provider and account, validates before forwarding the single signed request, and captures the hash as soon as the wallet returns it.
+- The repaired local setup in Brave showed the verified Studionet deployment fee review for MetaMask. The retry is staged for the owner to approve. A finalized transaction ID is still required.
+- The public GitHub checkpoint remains `7051327dc9f3ffa4be1716a2db6f649bf279824e`. The current wallet repair is local until a public update is authorized. The original contract source and all fixture commits remain the basis for the deployment.

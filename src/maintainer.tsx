@@ -16,14 +16,17 @@ import {
   walletContext,
 } from './domain';
 import type { Hex, Policy, Publication, ReleaseInput, Scenario, WalletContext, WalletProvider } from './domain';
+import { guardWalletSend, observeWallets, requestWalletAccess, requireWalletPermission, WalletAccessError, walletErrorCode } from './wallet';
+import type { WalletOption } from './wallet';
 
 type Props = { publication: Publication; policy: Policy; scenarios: Scenario[]; setup?: boolean };
 type Review = {
   wallet: WalletContext;
+  providerId: string;
   key: string;
   issued: number;
   tx: SubmitInput;
-  kit: TransactionKit;
+  suggestions?: FeeSuggestions;
   quote: PolicyQuote;
   releaseId: string | null;
 };
@@ -48,14 +51,13 @@ function remember(item: Pending | null) {
   }
 }
 
-function walletProvider(): WalletProvider | null {
-  const provider = (window as Window & { ethereum?: WalletProvider }).ethereum;
-  return provider && typeof provider.request === 'function' ? provider : null;
-}
-
 export function Maintainer({ publication, policy, scenarios, setup = false }: Props) {
-  const provider = walletProvider();
+  const [wallets, setWallets] = useState<WalletOption[]>([]);
+  const [providerId, setProviderId] = useState('');
+  const selectedProvider = wallets.find((option) => option.id === providerId) ?? (wallets.length === 1 ? wallets[0] : undefined);
+  const provider = selectedProvider?.provider;
   const [wallet, setWallet] = useState<WalletContext | null>(null);
+  const [needsPermission, setNeedsPermission] = useState(false);
   const [input, setInput] = useState<ReleaseInput>(EMPTY_INPUT);
   const [repository, setRepository] = useState(publication.sourceRepository ?? '');
   const [review, setReview] = useState<Review | null>(null);
@@ -67,25 +69,33 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
   const busy = useRef(false);
   const walletRevision = useRef(0);
 
+  useEffect(() => observeWallets(window, setWallets), []);
+
   useEffect(() => {
+    setWallet(null);
+    setNeedsPermission(false);
+    setReview(null);
+    walletRevision.current += 1;
     if (!provider) return;
     let active = true;
     function changed() {
-      walletRevision.current += 1;
+      const revision = ++walletRevision.current;
       setReview(null);
       if (provider) void walletContext(provider).then((value) => {
-        if (active) setWallet(value);
+        if (active && walletRevision.current === revision) setWallet(value);
       }).catch(() => {
-        if (active) setWallet(null);
+        if (active && walletRevision.current === revision) setWallet(null);
       });
     }
     changed();
     provider.on?.('accountsChanged', changed);
     provider.on?.('chainChanged', changed);
+    provider.on?.('disconnect', changed);
     return () => {
       active = false;
       provider.removeListener?.('accountsChanged', changed);
       provider.removeListener?.('chainChanged', changed);
+      provider.removeListener?.('disconnect', changed);
     };
   }, [provider]);
 
@@ -95,15 +105,28 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
     setError('');
     setPhase(label);
     try { await task(); }
-    catch (failure) { setError(explainError(failure)); }
+    catch (failure) {
+      const code = walletErrorCode(failure);
+      if (code === 4100) {
+        setNeedsPermission(true);
+        setReview(null);
+        const cause = failure instanceof WalletAccessError ? failure.message : 'The wallet refused permission for the transaction request.';
+        setError(`${cause} Reauthorize ${selectedProvider?.name ?? 'the selected wallet'} on Studionet, then review a new fee quote.`);
+      } else if (code === -32002) {
+        setError('A wallet request is already open. Resolve it in the selected wallet before trying again.');
+      } else {
+        setError(explainError(failure));
+      }
+    }
     finally { busy.current = false; setPhase(''); }
   }
 
-  async function connect() {
+  async function connect(renew = false) {
     await locked('Connecting wallet', async () => {
-      if (!provider) throw new Error('Open AtlasPact with a browser wallet that supports Studionet.');
-      await provider.request({ method: 'eth_requestAccounts' });
-      setWallet(await walletContext(provider));
+      if (!provider) throw new Error('Choose the installed wallet you want to use for Studionet.');
+      setWallet(await requestWalletAccess(provider, renew));
+      setNeedsPermission(false);
+      setReview(null);
     });
   }
 
@@ -114,7 +137,7 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
       try {
         await provider.request({ method: 'wallet_switchEthereumChain', params: [{ chainId }] });
       } catch (failure) {
-        if (typeof failure !== 'object' || failure === null || !('code' in failure) || failure.code !== 4902) throw failure;
+        if (walletErrorCode(failure) !== 4902) throw failure;
         await provider.request({
           method: 'wallet_addEthereumChain',
           params: [{
@@ -135,9 +158,10 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
   }
 
   function keyFor(selected: WalletContext, tx: SubmitInput) {
-    return tx.kind === 'deploy'
+    const key = tx.kind === 'deploy'
       ? JSON.stringify([selected.account.toLowerCase(), selected.chain, repository])
       : quoteKey(selected, tx.address, input);
+    return `${selectedProvider?.id ?? ''}:${key}`;
   }
 
   async function assertWallet(expected: WalletContext) {
@@ -151,9 +175,11 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
     await locked('Checking release and fees', async () => {
       setConfirmed(null);
       setReview(null);
-      if (!wallet || !provider) throw new Error('Connect your wallet first.');
+      if (!wallet || !provider || !selectedProvider) throw new Error('Connect your wallet first.');
+      if (needsPermission) throw new Error('Reauthorize your selected wallet before reviewing fees.');
       await assertWallet(wallet);
       const revision = walletRevision.current;
+      await requireWalletPermission(provider);
       let tx: SubmitInput;
       let releaseKey: string | null = null;
       let suggestions: FeeSuggestions | undefined;
@@ -175,13 +201,19 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
         suggestions = await measureRelease(address, input, wallet.account);
         tx = releaseTransaction(address, input);
       }
-      const kit = createTransactionKit({ chain: studionet, provider, account: wallet.account, suggestions });
+      const readOnlyWallet: WalletProvider = {
+        async request(args) {
+          if (args.method !== 'eth_call') throw new Error('Fee review cannot request a wallet signature.');
+          return provider!.request(args);
+        },
+      };
+      const kit = createTransactionKit({ chain: studionet, provider: readOnlyWallet, account: wallet.account, suggestions });
       const quote = await kit.estimate({ preset: 'standard' }, tx);
       if (quote.verification.status !== 'verified') throw new Error('The current Studio fee policy could not be verified.');
       if (!setup && quote.source !== 'developer') throw new Error('The measured release budget could not be applied. No signature was requested.');
       await assertWallet(wallet);
       if (walletRevision.current !== revision) throw new Error('Wallet changed while preparing the fee review.');
-      setReview({ wallet, key: keyFor(wallet, tx), issued: Date.now(), tx, kit, quote, releaseId: releaseKey });
+      setReview({ wallet, providerId: selectedProvider.id, key: keyFor(wallet, tx), issued: Date.now(), tx, suggestions, quote, releaseId: releaseKey });
     });
   }
 
@@ -210,12 +242,13 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
 
   async function sign() {
     const selected = review;
-    if (!selected || pending) return;
+    if (!selected || pending || !provider || selected.providerId !== selectedProvider?.id) return;
     await locked('Rechecking fee and wallet', async () => {
       // Consume the review once. A rejection or transport error requires another review.
       setReview(null);
       await assertWallet(selected.wallet);
       const revision = walletRevision.current;
+      await requireWalletPermission(provider);
       if (!quoteIsCurrent(selected.key, keyFor(selected.wallet, selected.tx), selected.issued)) {
         throw new Error('The fee review expired or the release inputs changed. Request a fresh quote.');
       }
@@ -224,7 +257,25 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
         if (registry.maintainer.toLowerCase() !== selected.wallet.account.toLowerCase()) throw new Error('Maintainer authorization changed.');
         if (await readRelease(selected.tx.address, selected.releaseId)) throw new Error('The release already has a finalized decision.');
       }
-      const fresh = await selected.kit.estimate({ preset: 'standard' }, selected.tx);
+      const destination = studionet.consensusMainContract?.address;
+      if (!isAddress(destination)) throw new Error('The official Studio consensus destination is unavailable.');
+      const pendingFor = (hash: Hex): Pending => ({
+        hash, releaseId: selected.releaseId, address: selected.tx.kind === 'write' ? selected.tx.address : null,
+      });
+      let approveSend = false;
+      const signer = guardWalletSend({
+        provider, wallet: selected.wallet, destination,
+        permitted: () => approveSend && walletRevision.current === revision
+          && quoteIsCurrent(selected.key, keyFor(selected.wallet, selected.tx), selected.issued),
+        broadcast(hash) {
+          const item = pendingFor(hash);
+          setPending(item);
+          remember(item);
+          setPhase('Tracking consensus and finalization');
+        },
+      });
+      const kit = createTransactionKit({ chain: studionet, provider: signer, account: selected.wallet.account, suggestions: selected.suggestions });
+      const fresh = await kit.estimate({ preset: 'standard' }, selected.tx);
       await assertWallet(selected.wallet);
       if (walletRevision.current !== revision || fresh.verification.status !== 'verified'
         || quoteFingerprint(fresh) !== quoteFingerprint(selected.quote)
@@ -232,16 +283,14 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
         throw new Error('The fee policy or wallet context changed. Review a fresh fee before signing.');
       }
       setPhase('Waiting for wallet confirmation');
-      const result = await selected.kit.submit(fresh, selected.tx);
+      approveSend = true;
+      const result = await kit.submit(fresh, selected.tx).finally(() => { approveSend = false; });
       if (!isTx(result.genlayerTxId)) throw new Error('The wallet did not return a valid GenLayer transaction ID.');
-      const item = {
-        hash: result.genlayerTxId, releaseId: selected.releaseId,
-        address: selected.tx.kind === 'write' ? selected.tx.address : null,
-      };
+      const item = pendingFor(result.genlayerTxId);
       setPending(item);
       remember(item);
       setPhase('Tracking consensus and finalization');
-      await follow(item, selected.kit);
+      await follow(item, kit);
     });
   }
 
@@ -269,15 +318,33 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
         {!applicable && <div className="notice">
           {setup ? 'A registry is already configured.' : 'Submission opens when a verified Studionet registry address is configured.'}
         </div>}
+        <div className="form wallet-choice">
+          <label>Wallet provider
+            <select aria-label="Wallet provider" value={selectedProvider?.id ?? ''} disabled={frozen || wallets.length === 0}
+              onChange={(event) => {
+                walletRevision.current += 1;
+                setProviderId(event.target.value);
+                setWallet(null);
+                setReview(null);
+                setError('');
+              }}>
+              <option value="">{wallets.length ? 'Choose an installed wallet' : 'No browser wallet discovered'}</option>
+              {wallets.map((option) => <option key={option.id} value={option.id}>{option.name}</option>)}
+            </select>
+          </label>
+        </div>
         <div className="wallet-box">
           <div>
             <span className="key-label">Maintainer wallet</span>
             <strong>{wallet ? compact(wallet.account, 11, 7) : 'Disconnected'}</strong>
           </div>
-          {wallet
-            ? wallet.chain === CHAIN_ID ? <span className="badge approved">Studionet</span>
-              : <button className="button secondary small" onClick={switchNetwork} disabled={frozen}>Switch network</button>
-            : <button className="button secondary small" onClick={connect} disabled={frozen}>Connect wallet</button>}
+          <div className="wallet-actions">
+            {wallet?.chain === CHAIN_ID && <span className="badge approved">Studionet</span>}
+            {wallet && wallet.chain !== CHAIN_ID && <button className="button secondary small" onClick={switchNetwork} disabled={frozen}>Switch network</button>}
+            {wallet || needsPermission
+              ? <button className="button secondary small" type="button" onClick={() => connect(true)} disabled={frozen || !provider}>Reauthorize wallet</button>
+              : <button className="button secondary small" onClick={() => connect()} disabled={frozen || !provider}>Connect wallet</button>}
+          </div>
         </div>
         <form onSubmit={prepare} className="form">
           {setup ? <label>GitHub repository
@@ -303,7 +370,7 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
               onChange={(event) => change({ ...input, manifest: event.target.value.trim() })}
               placeholder="64 lowercase hexadecimal characters" maxLength={64} autoComplete="off" spellCheck={false} /></label>
           </>}
-          <button className="button primary" disabled={!applicable || frozen || wallet?.chain !== CHAIN_ID}>Review fees</button>
+          <button className="button primary" disabled={!applicable || frozen || needsPermission || wallet?.chain !== CHAIN_ID}>Review fees</button>
         </form>
       </section>
       <section className="panel transaction-panel" aria-live="polite">
@@ -312,6 +379,7 @@ export function Maintainer({ publication, policy, scenarios, setup = false }: Pr
         {!review && <p>Inspect the fee deposit and budget before your wallet asks you to sign.</p>}
         {review && <div className="fee-review">
           <span className="key-label">{setup ? 'Network deployment preset' : 'Budget measured by Studio simulation'}</span>
+          <p>Signing wallet: {selectedProvider?.name} · {compact(review.wallet.account, 11, 7)}</p>
           <FeeReceipt quote={review.quote} />
           <CapsShield quote={review.quote} />
           <VerifyBadge status={review.quote.verification.status} feeConfigHash={review.quote.verification.expectedHash} />

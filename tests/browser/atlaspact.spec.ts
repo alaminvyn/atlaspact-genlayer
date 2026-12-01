@@ -69,3 +69,45 @@ test('wallet smoke uses an injected test provider and requests no transaction', 
   expect(calls.filter((method) => method === 'eth_requestAccounts')).toHaveLength(1);
   expect(calls.some((method) => method.startsWith('eth_send'))).toBe(false);
 });
+
+test('explicit MetaMask selection bypasses Brave’s shared injected alias', async ({ page }) => {
+  const metaMaskId = 'a1153767-b18e-4dc9-b3ab-5a83aa42d1f2';
+  const braveId = 'b1153767-b18e-4dc9-b3ab-5a83aa42d1f2';
+  await page.addInitScript(({ metaMaskId, braveId }) => {
+    const calls: string[] = [];
+    let authorized = false;
+    const metaMask = {
+      async request({ method }: { method: string }) {
+        calls.push('MetaMask ' + method);
+        if (method === 'eth_requestAccounts' || method === 'wallet_requestPermissions') authorized = true;
+        if (method === 'eth_accounts' || method === 'eth_requestAccounts') return authorized
+          ? ['0x1111111111111111111111111111111111111111'] : [];
+        if (method === 'eth_chainId') return '0xf22f';
+        if (method === 'wallet_requestPermissions') return [{ parentCapability: 'eth_accounts' }];
+        throw Object.assign(new Error('Unexpected wallet request'), { code: 4200 });
+      },
+    };
+    const brave = {
+      isMetaMask: true, isBraveWallet: true,
+      async request({ method }: { method: string }) { calls.push('Brave ' + method); throw new Error('Wrong wallet'); },
+    };
+    Object.assign(window, { ethereum: brave, atlasRequests: calls });
+    window.addEventListener('eip6963:requestProvider', () => {
+      for (const [uuid, name, provider] of [[braveId, 'Brave Wallet', brave], [metaMaskId, 'MetaMask', metaMask]]) {
+        window.dispatchEvent(new CustomEvent('eip6963:announceProvider', { detail: { info: { uuid, name }, provider } }));
+      }
+    });
+  }, { metaMaskId, braveId });
+  await page.goto('/setup');
+  const wallet = page.getByRole('combobox', { name: 'Wallet provider' });
+  await expect(wallet.getByRole('option', { name: 'MetaMask' })).toBeAttached();
+  await expect(page.getByRole('button', { name: 'Connect wallet' })).toBeDisabled();
+  await wallet.selectOption(metaMaskId);
+  await page.getByRole('button', { name: 'Connect wallet' }).click();
+  await expect(page.getByText('Studionet', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Reauthorize wallet' }).click();
+  const calls = await page.evaluate(() => (window as Window & { atlasRequests: string[] }).atlasRequests);
+  expect(calls).toContain('MetaMask wallet_requestPermissions');
+  expect(calls.filter((method) => method === 'MetaMask eth_requestAccounts')).toHaveLength(1);
+  expect(calls.some((method) => method.startsWith('Brave ') || method.includes('eth_send'))).toBe(false);
+});
