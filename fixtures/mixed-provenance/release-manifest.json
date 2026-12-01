@@ -1,0 +1,14 @@
+{
+  "schema": "atlaspact-evidence/1",
+  "artifact": "dataset.geojson",
+  "title": "Conflicting provenance",
+  "fixture": true,
+  "source_claim": "Hypothetical mixed release from OpenStreetMap and a fictional partner feed.",
+  "access": "The full machine-readable derivative is available to recipients as dataset.geojson in this release.",
+  "files": {
+    "dataset.geojson": "326000a9b6e81a3b06ad86882eef5c7064427a3c546b715a5236674f9f04f404",
+    "license.md": "68197cfa6a0f3c0a17cdd1540d483bd4d9ba065fd736eced8773497edef6ffae",
+    "attribution.md": "6e184567c2f8ffeeab30c7f5c695ba5669d23e136f141c33d1f80cc4023459ca",
+    "provenance.md": "a0d4d12d0a808ac25760c0f21cc9a07fdba5993a3d4474307e003300d0a9f2ee"
+  }
+}
